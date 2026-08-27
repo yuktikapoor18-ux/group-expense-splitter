@@ -14,7 +14,7 @@ The application makes it easy for friends, classmates, roommates or travel group
 
 ## 🌐 Live Website
 
-**Website:** 
+**Website:** https://yuktikapoor18-ux.github.io/group-expense-splitter/
 
 ---
 
