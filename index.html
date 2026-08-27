@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group Expense Splitter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-icon">💸</div>
+
+            <div>
+                <h1>Splitly</h1>
+                <p>Group Expense Splitter</p>
+            </div>
+        </div>
+
+        <button id="resetBtn" class="outline-btn">
+            ↻ Reset Group
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="eyebrow">MONEY, WITHOUT THE AWKWARD MATH</p>
+
+                <h2>
+                    Split expenses.<br>
+                    Keep friendships easy.
+                </h2>
+
+                <p class="hero-description">
+                    Add your group, record expenses and let Splitly
+                    figure out exactly who owes whom.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard">
+
+            <!-- SUMMARY -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <span class="summary-icon">💰</span>
+
+                    <div>
+                        <p>Total Spent</p>
+                        <strong id="totalSpent">₹0.00</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-icon">👥</span>
+
+                    <div>
+                        <p>Group Members</p>
+                        <strong id="memberCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-icon">🧾</span>
+
+                    <div>
+                        <p>Expenses</p>
+                        <strong id="expenseCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-icon">📊</span>
+
+                    <div>
+                        <p>Average Expense</p>
+                        <strong id="averageExpense">₹0.00</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN COLUMNS -->
+
+            <div class="main-grid">
+
+                <!-- LEFT -->
+
+                <div class="left-column">
+
+
+                    <!-- MEMBERS -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <p class="eyebrow">STEP 01</p>
+                                <h3>Group Members</h3>
+                            </div>
+
+                            <span id="memberBadge" class="badge">
+                                0 members
+                            </span>
+
+                        </div>
+
+
+                        <div class="add-member">
+
+                            <input
+                                type="text"
+                                id="memberInput"
+                                placeholder="Enter member name..."
+                                maxlength="30"
+                            >
+
+                            <button id="addMemberBtn" class="primary-btn">
+                                + Add
+                            </button>
+
+                        </div>
+
+
+                        <div id="membersList" class="members-list">
+
+                            <div class="empty-mini">
+                                <span>👋</span>
+                                <p>Add people to get started.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ADD EXPENSE -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <p class="eyebrow">STEP 02</p>
+                                <h3>Add an Expense</h3>
+                            </div>
+
+                        </div>
+
+
+                        <form id="expenseForm">
+
+
+                            <div class="form-group">
+
+                                <label for="expenseTitle">
+                                    What was it for?
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="expenseTitle"
+                                    placeholder="e.g. Dinner, hotel, groceries..."
+                                    maxlength="50"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+
+                                    <label for="expenseAmount">
+                                        Amount
+                                    </label>
+
+                                    <div class="amount-input">
+
+                                        <span>₹</span>
+
+                                        <input
+                                            type="number"
+                                            id="expenseAmount"
+                                            placeholder="0.00"
+                                            min="0.01"
+                                            step="0.01"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="expenseCategory">
+                                        Category
+                                    </label>
+
+                                    <select id="expenseCategory">
+
+                                        <option value="Food">
+                                            🍕 Food
+                                        </option>
+
+                                        <option value="Travel">
+                                            🚗 Travel
+                                        </option>
+
+                                        <option value="Stay">
+                                            🏨 Stay
+                                        </option>
+
+                                        <option value="Entertainment">
+                                            🎮 Entertainment
+                                        </option>
+
+                                        <option value="Shopping">
+                                            🛍️ Shopping
+                                        </option>
+
+                                        <option value="Other">
+                                            📦 Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Paid by
+                                </label>
+
+                                <select id="paidBy" required>
+
+                                    <option value="">
+                                        Select who paid
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <div class="label-with-action">
+
+                                    <label>
+                                        Split between
+                                    </label>
+
+                                    <button
+                                        type="button"
+                                        id="selectAllBtn"
+                                        class="text-btn"
+                                    >
+                                        Select All
+                                    </button>
+
+                                </div>
+
+
+                                <div
+                                    id="participantsList"
+                                    class="participants-list"
+                                >
+
+                                    <p class="helper-text">
+                                        Add members first.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SPLIT MODE -->
+
+                            <div class="split-mode">
+
+                                <label class="radio-option">
+
+                                    <input
+                                        type="radio"
+                                        name="splitMode"
+                                        value="equal"
+                                        checked
+                                    >
+
+                                    <span>
+                                        <strong>Equal Split</strong>
+                                        <small>
+                                            Divide the amount equally
+                                        </small>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="radio-option">
+
+                                    <input
+                                        type="radio"
+                                        name="splitMode"
+                                        value="custom"
+                                    >
+
+                                    <span>
+                                        <strong>Custom Split</strong>
+                                        <small>
+                                            Enter individual amounts
+                                        </small>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div
+                                id="customAmounts"
+                                class="custom-amounts hidden"
+                            ></div>
+
+
+                            <button
+                                type="submit"
+                                class="submit-btn"
+                            >
+                                Add Expense →
+                            </button>
+
+
+                            <p
+                                id="formMessage"
+                                class="form-message"
+                            ></p>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT -->
+
+                <div class="right-column">
+
+
+                    <!-- BALANCES -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <p class="eyebrow">OVERVIEW</p>
+                                <h3>Balances</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div id="balancesList">
+
+                            <div class="empty-state">
+                                <span>⚖️</span>
+                                <h4>No balances yet</h4>
+                                <p>
+                                    Add expenses to see the group balance.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- SETTLEMENT -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <p class="eyebrow">SMART SETTLEMENT</p>
+                                <h3>Who Pays Whom?</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="settlementsList"
+                            class="settlements-list"
+                        >
+
+                            <div class="empty-state">
+                                <span>🤝</span>
+                                <h4>All settled</h4>
+                                <p>
+                                    No payments are currently required.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPENSE HISTORY -->
+
+            <section class="panel history-panel">
+
+                <div class="panel-heading history-heading">
+
+                    <div>
+                        <p class="eyebrow">ACTIVITY</p>
+                        <h3>Expense History</h3>
+                    </div>
+
+
+                    <div class="history-controls">
+
+                        <input
+                            type="text"
+                            id="expenseSearch"
+                            placeholder="🔍 Search..."
+                        >
+
+                        <select id="historyFilter">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Travel">
+                                Travel
+                            </option>
+
+                            <option value="Stay">
+                                Stay
+                            </option>
+
+                            <option value="Entertainment">
+                                Entertainment
+                            </option>
+
+                            <option value="Shopping">
+                                Shopping
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <select id="historySort">
+
+                            <option value="newest">
+                                Newest
+                            </option>
+
+                            <option value="oldest">
+                                Oldest
+                            </option>
+
+                            <option value="highest">
+                                Highest Amount
+                            </option>
+
+                            <option value="lowest">
+                                Lowest Amount
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="expenseHistory">
+
+                    <div class="empty-state">
+                        <span>🧾</span>
+                        <h4>No expenses yet</h4>
+                        <p>
+                            Your expense history will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TIPS -->
+
+            <section class="tip-card">
+
+                <div class="tip-icon">💡</div>
+
+                <div>
+
+                    <h3>Keep it simple</h3>
+
+                    <p>
+                        Splitly automatically minimizes the number
+                        of payments needed to settle the group.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            Made with ❤️ for easier group expenses.
+        </p>
+
+        <p>
+            Splitly • No account • No API • Your data stays in your browser
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
